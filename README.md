@@ -1,16 +1,9 @@
 # Persistencia con Hibernate y Redis
 
-Proyecto final de Java que consulta un conjunto de datos geográficos en MySQL, transforma entidades de Hibernate y almacena una representación de lectura en Redis.
+Proyecto final de Java sobre dos formas de consultar el mismo catálogo geográfico. MySQL conserva los datos de ciudades, países e idiomas. El programa carga parte de ese catálogo en Redis para comparar la lectura por identificador.
 
-## Flujo de datos
+Los DAO consultan MySQL con Hibernate. Los servicios preparan los objetos de lectura, Jackson los serializa y Lettuce los guarda y consulta en Redis. El programa mide los tiempos de ambas lecturas para el mismo conjunto de identificadores. El resultado depende de los datos, del entorno y del estado de la caché.
 
-1. Los DAO consultan ciudades y países mediante Hibernate.
-2. Los servicios transforman los datos en objetos para su serialización con Jackson.
-3. El cliente Lettuce escribe y recupera los registros en Redis.
-4. El programa mide el tiempo de lectura para un conjunto de identificadores en ambas fuentes. La comparación es exploratoria y depende de los datos, el entorno y el estado de la caché.
+## Ejecución local
 
-## Stack y requisitos
-
-**Java 22** · Maven · Hibernate · MySQL · Redis · Lettuce · Jackson · P6Spy
-
-El [`pom.xml`](pom.xml) define las dependencias y la versión de Java. Para ejecutar el flujo se requiere una instancia local de MySQL con un conjunto de datos compatible de ciudades, países e idiomas y una instancia de Redis. La secuencia de inicialización comienza en [`ApplicationRunner`](src/main/java/com/codegym/Service/App/ApplicationRunner.java).
+Usa Java 22 y Maven. El [POM](pom.xml) declara Hibernate, MySQL, Redis, Lettuce, Jackson y P6Spy. Antes de iniciar, prepara una base MySQL con datos geográficos compatibles y una instancia de Redis. El flujo empieza en [ApplicationRunner](src/main/java/com/codegym/Service/App/ApplicationRunner.java).
